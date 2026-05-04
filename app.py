@@ -1,8 +1,20 @@
+import os
+from dotenv import load_dotenv
+# Load environment variables from .env
+load_dotenv()
 print("Hello from Docker!")
-num = int(input("Enter a number: "))
-
+try:
+    num = int(input("Enter a number: "))
+except ValueError:
+    print("Please enter a valid number")
+    exit()
 if num % 2 == 0:
     print(f"{num} is even.")
 else:
     print(f"{num} is odd.")
-print("let's push this to github")
+# Get secret from environment
+demo_password = os.getenv("DEMO_PASSWORD")
+if demo_password is None:
+    print("DEMO_PASSWORD is not set")
+else:
+    print("Demo password loaded successfully")
